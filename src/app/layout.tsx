@@ -1,16 +1,18 @@
-import { cn } from "@/lib/utils";
+import { Footer } from "@/components/footer";
 import type { Metadata } from "next";
-import { Geist_Mono, JetBrains_Mono } from "next/font/google";
+import { JetBrains_Mono, Space_Mono } from "next/font/google";
+import { cn } from "../lib/utils";
 import "./globals.css";
 
 const jetBrainsMono = JetBrains_Mono({
-  variable: "--font-mono",
+  variable: "--font-sans",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const spaceMono = Space_Mono({
+  variable: "--font-mono",
   subsets: ["latin"],
+  weight: ["400", "700"],
 });
 
 export const metadata: Metadata = {
@@ -27,9 +29,17 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={cn("antialiased", geistMono.variable, "font-sans")}
+      className={cn(
+        "dark",
+        "antialiased",
+        spaceMono.variable,
+        jetBrainsMono.variable,
+      )}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full">
+        {children}
+        <Footer />
+      </body>
     </html>
   );
 }
