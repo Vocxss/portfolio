@@ -1,42 +1,36 @@
 import { Navbar } from "@/components/navbar";
-import { ArrowDown } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import Image from "next/image";
 import Link from "next/link";
 
 const HeroSection = () => {
   return (
     <section id="hero" className="relative xl:min-h-[85vh] 2xl:min-h-[70vh]">
-      <div className="flex justify-center items-center uppercase">
-        <div className="flex flex-col gap-2 w-1/4">
-          <h2 className="md:text-4xl xl:text-6xl leading-18 font-sans text-primary font-black">
+      <div className="flex flex-col gap-8 uppercase">
+        <div className="">
+          <h1 className="text-transparent [-webkit-text-stroke:0.7px_#fff] mb-1 text-xl font-sans font-black">
+            I'M
+          </h1>
+          <h1 className="text-primary text-6xl font-sans font-black">
+            Muh Tsaqif
+          </h1>
+        </div>
+        <div className="w-full flex justify-between items-end">
+          <h2 className="md:text-lg xl:text-xl font-sans font-bold">
             Frontend Developer
           </h2>
-          <p className="text-xl font-sans text-white">+ [UI/UX Designer]</p>
-        </div>
-        <div className="w-1/2 flex justify-center items-center">
           <Image
-            className=""
+            className="absolute bottom-0 right-1/2 translate-x-1/2"
             src={"/face-model.png"}
             loading="eager"
-            width={400}
-            height={400}
+            width={350}
+            height={350}
             alt="face model"
           />
-        </div>
-        <div className="flex flex-col gap-2 w-1/4">
-          <h2 className="text-right md:text-4xl xl:text-6xl leading-18 font-sans text-primary font-black">
-            Graphic Designer
+          <h2 className="md:text-lg xl:text-xl font-sans font-bold">
+            UI/UX Designer
           </h2>
-          <p className="text-xl text-right font-sans text-white">
-            + [Motion Graphics]
-          </p>
         </div>
-      </div>
-      <div className="absolute bottom-0 right-1/2 translate-x-1/2 font-sans bg-primary flex items-center gap-2 text-black px-4 py-2 ">
-        <p className="uppercase">See Works</p>
-        <span>
-          <ArrowDown size={24} />
-        </span>
       </div>
     </section>
   );
@@ -69,21 +63,60 @@ const AboutSection = () => {
           I design and build websites
         </h1>
         <p className="uppercase md:text-5xl 2xl:text-6xl font-sans font-black text-primary">
-          that look distinct, feel smooth,
+          that look bold, feel smooth,
         </p>
         <p className="uppercase md:text-5xl 2xl:text-6xl font-sans font-black text-primary">
           and stay usable
         </p>
-        <Link href={"/about"} className="group relative w-fit mx-auto">
-          <button className="uppercase text-xl font-sans bg-primary text-black py-2 px-6 w-fit mx-auto cursor-pointer">
-            More About Me
-          </button>
-          <div className="group-hover:block hidden text-transparent text-xl py-2 px-6 font-sans border-2 border-white absolute -bottom-2 -right-2 w-fit bg-transparent z-[-1] cursor-pointer">
-            More About Me
-          </div>
-          <div className="group-hover:block hidden text-transparent text-xl py-2 px-6 font-sans border-2 border-white absolute -top-2 -left-2 w-fit bg-transparent z-1 cursor-pointer">
-            More About Me
-          </div>
+        <Link href={"/about"}>
+          <Button variant="default" text="More About Me" />
+        </Link>
+      </div>
+    </section>
+  );
+};
+
+const ProjectSection = () => {
+  const Projects = [
+    {
+      name: "",
+      image: "",
+      description: "",
+      techs: [""],
+      link: [""],
+    },
+  ];
+
+  return (
+    <div className="flex gap-16 uppercase font-sans">
+      <div className="flex flex-col gap-4">
+        <p className="text-sm font-medium w-max">ZIFH - #4</p>
+        <div className="flex gap-9">
+          <h2 className="w-4 wrap-break-word font-black text-transparent text-6xl leading-16 [-webkit-text-stroke:1px_#fff]">
+            featured
+          </h2>
+          <h2 className="w-4 wrap-break-word font-black text-primary text-6xl leading-16">
+            works
+          </h2>
+        </div>
+      </div>
+      <div className="w-full aspect-auto bg-primary"></div>
+    </div>
+  );
+};
+
+const CTA = () => {
+  return (
+    <section id="CTA" className="relative">
+      <div className="flex flex-col gap-4 uppercase text-center">
+        <h2 className="text-transparent text-5xl 2xl:text-7xl font-sans font-black [-webkit-text-stroke:0.5px_#ffffff]">
+          Let's create something
+        </h2>
+        <h2 className="text-5xl 2xl:text-7xl font-sans font-black text-primary">
+          That both us want!
+        </h2>
+        <Link href={"/contact"}>
+          <Button variant="default" text="Let's Talk" />
         </Link>
       </div>
     </section>
@@ -92,10 +125,12 @@ const AboutSection = () => {
 
 export default function Home() {
   return (
-    <div className="relative flex flex-col gap-24 max-w-7xl m-24 2xl:mx-auto xl:my-24">
+    <div className="relative flex flex-col gap-24 max-w-7xl mx-24 mb-24 2xl:mx-auto">
       <Navbar />
       <HeroSection />
       <AboutSection />
+      <ProjectSection />
+      <CTA />
     </div>
   );
 }

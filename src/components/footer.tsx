@@ -6,15 +6,13 @@ export const Footer = () => {
     <div className="w-full h-fit bg-primary p-8 flex justify-between items-end">
       <div className="flex flex-col gap-2 uppercase">
         <div className="relative">
-          <h2 className="absolute -top-2 -left-1 text-9xl font-bold font-sans text-transparent [-webkit-text-stroke:1px_#ffffff]">
+          <h2 className="absolute -top-1.5 -left-1.5 text-9xl font-bold font-sans text-transparent [-webkit-text-stroke:1px_#000] z-2">
             MUH
           </h2>
-          <h2 className="text-9xl font-bold font-sans text-transparent [-webkit-text-stroke:1px_#ffffff]">
-            MUH
-          </h2>
+          <h2 className="text-9xl font-bold font-sans text-white">MUH</h2>
         </div>
         <div className="relative">
-          <h2 className="absolute -top-2 -left-2 text-9xl font-bold font-sans text-white">
+          <h2 className="absolute -top-1.5 -left-1.5 text-9xl font-bold font-sans text-transparent [-webkit-text-stroke:1px_#000] z-2">
             TSAQIF
           </h2>
           <h2 className="text-9xl font-bold font-sans text-white">TSAQIF</h2>
