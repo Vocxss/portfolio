@@ -8,7 +8,7 @@ export const Button = ({
   if (variant === "default") {
     return (
       <div className="group relative w-fit mx-auto">
-        <button className="uppercase text-xl font-sans bg-primary text-black py-2 px-6 w-fit mx-auto cursor-pointer">
+        <button className=" uppercase text-xl font-sans bg-white group-hover:bg-primary text-black py-2 px-6 w-fit mx-auto cursor-pointer">
           {text}
         </button>
         <div className="group-hover:block hidden text-transparent text-xl py-2 px-6 font-sans border-2 border-white absolute -bottom-2 -right-2 w-fit bg-transparent z-[-1] cursor-pointer">
